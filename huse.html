@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Design Studio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2196F3;
+            --secondary-color: #4CAF50;
+            --accent-color: #FF9800;
+            --dark-color: #333;
+            --light-color: #f5f5f5;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #1976D2);
+            color: white;
+            padding: 2rem 0;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            font-size: 2.2rem;
+        }
+
+        .developer-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .developer-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .developer-contact {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .developer-contact i {
+            color: #4CAF50;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Main Content */
+        main {
+            padding: 2rem 0;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Design Panel */
+        .design-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .panel-title {
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .panel-title i {
+            color: var(--primary-color);
+        }
+
+        /* Land Controls */
+        .land-controls {
+            margin-bottom: 25px;
+        }
+
+        .land-size-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .land-option {
+            flex: 1;
+            min-width: 120px;
+            background: #f0f7ff;
+            border: 2px solid #e0f2fe;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .land-option:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .land-option.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .land-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .land-dimensions {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        .slider-container {
+            margin-top: 15px;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .slider {
+            width: 100%;
+            height: 8px;
+            -webkit-appearance: none;
+            background: #e0e0e0;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            cursor: pointer;
+        }
+
+        /* Room Selection */
+        .room-selection {
+            margin-bottom: 25px;
+        }
+
+        .room-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .room-option {
+            flex: 1;
+            min-width: 100px;
+            background: #f8f8f8;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .room-option:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .room-icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .room-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .room-size {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Material Selection */
+        .material-selection {
+            margin-bottom: 25px;
+        }
+
+        .material-tabs {
+            display: flex;
+            border-bottom: 2px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .material-tab {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .material-tab.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .material-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 15px;
+        }
+
+        .material-option {
+            background: white;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .material-option:hover {
+            border-color: var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        .material-option.active {
+            border-color: var(--primary-color);
+            background: #f0f7ff;
+            transform: scale(1.05);
+        }
+
+        .material-sample {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            margin: 0 auto 10px;
+            border: 2px solid #ddd;
+        }
+
+        .material-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Visualization Panel */
+        .visualization-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .canvas-container {
+            position: relative;
+            background: #f9f9f9;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 2px solid #eee;
+        }
+
+        #houseCanvas {
+            display: block;
+            width: 100%;
+            height: 400px;
+            background: white;
+        }
+
+        .canvas-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .zoom-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .zoom-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--light-color);
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .zoom-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .zoom-level {
+            font-weight: bold;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1976D2;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #388E3C;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Room List */
+        .room-list {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .room-list-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .room-items {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .room-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-left: 5px solid #4CAF50;
+        }
+
+        .room-color-indicator {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+
+        .room-details {
+            flex: 1;
+        }
+
+        .room-item-name {
+            font-weight: bold;
+        }
+
+        .room-item-specs {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .delete-room {
+            background: #ff5252;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .delete-room:hover {
+            background: #ff0000;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 30px 0;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .contact-title {
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 20px;
+            background: #f0f7ff;
+            border-radius: 15px;
+            min-width: 200px;
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .contact-label {
+            font-weight: 600;
+            color: #666;
+        }
+
+        .contact-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+
+        .contact-value a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .contact-value a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-link {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: white;
+        }
+
+        .copyright {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .developer-info {
+                align-items: center;
+            }
+            
+            .stats {
+                width: 100%;
+                justify-content: space-around;
+            }
+            
+            .canvas-controls {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .action-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .contact-item {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div>
+                    <div class="logo">
+                        <i class="fas fa-home"></i>
+                        <span>House Design Studio</span>
+                    </div>
+                    <div class="subtitle">Design your dream house with custom floor plans and material variations</div>
+                </div>
+                
+                <div class="developer-info">
+                    <div class="developer-name">Aarav Patel</div>
+                    <div class="developer-contact">
+                        <i class="fas fa-phone"></i>
+                        <span>+91 97857 00291</span>
+                    </div>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="landSize">1000</div>
+                        <div class="stat-label">Land Area (m²)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="roomCount">0</div>
+                        <div class="stat-label">Rooms</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="coverage">0%</div>
+                        <div class="stat-label">Coverage</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="content-grid">
+                <!-- Design Panel -->
+                <div class="design-panel">
+                    <h2 class="panel-title"><i class="fas fa-sliders-h"></i> Design Controls</h2>
+                    
+                    <div class="land-controls">
+                        <h3>Land Size</h3>
+                        <div class="land-size-selector">
+                            <div class="land-option active" data-size="500" data-width="25" data-height="20">
+                                <div class="land-name">Small Urban</div>
+                                <div class="land-dimensions">25m × 20m</div>
+                            </div>
+                            <div class="land-option" data-size="1000" data-width="40" data-height="25">
+                                <div class="land-name">Medium Suburban</div>
+                                <div class="land-dimensions">40m × 25m</div>
+                            </div>
+                            <div class="land-option" data-size="2000" data-width="50" data-height="40">
+                                <div class="land-name">Large Estate</div>
+                                <div class="land-dimensions">50m × 40m</div>
+                            </div>
+                        </div>
+                        
+                        <div class="slider-container">
+                            <div class="slider-label">
+                                <span>Land Scale:</span>
+                                <span id="scaleValue">1.0x</span>
+                            </div>
+                            <input type="range" min="0.5" max="2" step="0.1" value="1" class="slider" id="scaleSlider">
+                        </div>
+                    </div>
+                    
+                    <div class="room-selection">
+                        <h3>Add Rooms</h3>
+                        <div class="room-options">
+                            <div class="room-option" data-type="living" data-width="6" data-height="5">
+                                <div class="room-icon">🛋️</div>
+                                <div class="room-name">Living Room</div>
+                                <div class="room-size">6m × 5m</div>
+                            </div>
+                            <div class="room-option" data-type="bedroom" data-width="4" data-height="4">
+                                <div class="room-icon">🛏️</div>
+                                <div class="room-name">Bedroom</div>
+                                <div class="room-size">4m × 4m</div>
+                            </div>
+                            <div class="room-option" data-type="kitchen" data-width="4" data-height="3">
+                                <div class="room-icon">🍳</div>
+                                <div class="room-name">Kitchen</div>
+                                <div class="room-size">4m × 3m</div>
+                            </div>
+                            <div class="room-option" data-type="bathroom" data-width="3" data-height="3">
+                                <div class="room-icon">🚽</div>
+                                <div class="room-name">Bathroom</div>
+                                <div class="room-size">3m × 3m</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="material-selection">
+                        <div class="material-tabs">
+                            <button class="material-tab active" data-tab="floor">Floor Materials</button>
+                            <button class="material-tab" data-tab="wall">Wall Materials</button>
+                        </div>
+                        
+                        <div id="floorMaterials" class="material-options">
+                            <!-- Floor materials will be inserted here by JavaScript -->
+                        </div>
+                        
+                        <div id="wallMaterials" class="material-options" style="display: none;">
+                            <!-- Wall materials will be inserted here by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Visualization Panel -->
+                <div class="visualization-panel">
+                    <h2 class="panel-title"><i class="fas fa-expand-alt"></i> House Visualization</h2>
+                    
+                    <div class="canvas-controls">
+                        <div class="zoom-controls">
+                            <button class="zoom-btn" id="zoomOut">-</button>
+                            <span class="zoom-level" id="zoomLevel">1.0x</span>
+                            <button class="zoom-btn" id="zoomIn">+</button>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button class="btn btn-outline" id="clearAll">
+                                <i class="fas fa-trash-alt"></i> Clear All
+                            </button>
+                            <button class="btn btn-primary" id="saveDesign">
+                                <i class="fas fa-save"></i> Save Design
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="canvas-container">
+                        <canvas id="houseCanvas"></canvas>
+                    </div>
+                    
+                    <button class="btn btn-secondary" id="autoArrange" style="width: 100%; margin-bottom: 20px;">
+                        <i class="fas fa-magic"></i> Auto-Arrange Rooms
+                    </button>
+                    
+                    <div class="room-list">
+                        <h3 class="room-list-title"><i class="fas fa-list"></i> Rooms in Your Plan</h3>
+                        <div class="room-items" id="roomList">
+                            <!-- Room items will be inserted here by JavaScript -->
+                            <div class="empty-message" id="emptyRoomsMessage">No rooms added yet. Click on a room type to add it to your plan.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Section -->
+            <div class="contact-section">
+                <h2 class="contact-title"><i class="fas fa-address-card"></i> Contact Information</h2>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-user"></i></div>
+                        <div class="contact-label">Developer Name</div>
+                        <div class="contact-value">Aarav Patel</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div class="contact-label">Contact Number</div>
+                        <div class="contact-value">
+                            <a href="tel:+919785700291">+91 97857 00291</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-label">Email</div>
+                        <div class="contact-value">
+                            <a href="mailto:aarav.patel@housedesign.com">aarav.patel@housedesign.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contact-label">Location</div>
+                        <div class="contact-value">India</div>
+                    </div>
+                </div>
+                <p style="margin-top: 20px; color: #666; font-style: italic;">
+                    Developed by Aarav Patel | For inquiries about custom house designs, contact me at 97857 00291
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <i class="fas fa-home"></i>
+                    <span>House Design Studio</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">About</a>
+                    <a href="#" class="footer-link">Features</a>
+                    <a href="#" class="footer-link">Examples</a>
+                    <a href="#" class="footer-link">Contact</a>
+                </div>
+                <div class="copyright">
+                    &copy; 2023 House Design Studio. Developed by Aarav Patel | Contact: 97857 00291
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize variables
+        let currentLand = {
+            size: 1000,
+            width: 40,
+            height: 25,
+            name: "Medium Suburban",
+            color: "#7CB342"
+        };
+        
+        let rooms = [];
+        let selectedFloorMaterial = "wood";
+        let selectedWallMaterial = "paint";
+        let scale = 1.0;
+        let zoom = 1.0;
+        
+        // Material options
+        const floorMaterials = [
+            { id: "wood", name: "Hardwood", color: "#8B4513" },
+            { id: "tile", name: "Ceramic Tile", color: "#F5F5F5" },
+            { id: "marble", name: "Marble", color: "#E0E0E0" },
+            { id: "carpet", name: "Carpet", color: "#2E7D32" },
+            { id: "vinyl", name: "Vinyl", color: "#757575" },
+            { id: "bamboo", name: "Bamboo", color: "#D2B48C" },
+            { id: "concrete", name: "Polished Concrete", color: "#9E9E9E" },
+            { id: "terrazzo", name: "Terrazzo", color: "#E8EAF6" }
+        ];
+        
+        const wallMaterials = [
+            { id: "paint", name: "Matte Paint", color: "#FFFFFF" },
+            { id: "wallpaper", name: "Wallpaper", color: "#F3E5F5" },
+            { id: "brick", name: "Exposed Brick", color: "#795548" },
+            { id: "wood-panel", name: "Wood Panel", color: "#5D4037" },
+            { id: "stone", name: "Natural Stone", color: "#BDBDBD" },
+            { id: "plaster", name: "Textured Plaster", color: "#FAFAFA" },
+            { id: "concrete-wall", name: "Concrete", color: "#616161" },
+            { id: "glass", name: "Glass Wall", color: "#E3F2FD" }
+        ];
+        
+        // Room types with colors
+        const roomTypes = [
+            { id: "living", name: "Living Room", width: 6, height: 5, color: "#FFE0B2", icon: "🛋️" },
+            { id: "bedroom", name: "Bedroom", width: 4, height: 4, color: "#E1BEE7", icon: "🛏️" },
+            { id: "kitchen", name: "Kitchen", width: 4, height: 3, color: "#C8E6C9", icon: "🍳" },
+            { id: "bathroom", name: "Bathroom", width: 3, height: 3, color: "#B3E5FC", icon: "🚽" },
+            { id: "dining", name: "Dining Room", width: 4, height: 4, color: "#FFECB3", icon: "🍽️" },
+            { id: "office", name: "Home Office", width: 4, height: 3, color: "#D1C4E9", icon: "💻" },
+            { id: "garage", name: "Garage", width: 6, height: 5, color: "#CFD8DC", icon: "🚗" },
+            { id: "patio", name: "Patio", width: 5, height: 4, color: "#C8E6C9", icon: "🌿" }
+        ];
+        
+        // DOM Elements
+        const canvas = document.getElementById('houseCanvas');
+        const ctx = canvas.getContext('2d');
+        const landSizeElement = document.getElementById('landSize');
+        const roomCountElement = document.getElementById('roomCount');
+        const coverageElement = document.getElementById('coverage');
+        const scaleSlider = document.getElementById('scaleSlider');
+        const scaleValue = document.getElementById('scaleValue');
+        const zoomLevel = document.getElementById('zoomLevel');
+        const zoomInBtn = document.getElementById('zoomIn');
+        const zoomOutBtn = document.getElementById('zoomOut');
+        const clearAllBtn = document.getElementById('clearAll');
+        const saveDesignBtn = document.getElementById('saveDesign');
+        const autoArrangeBtn = document.getElementById('autoArrange');
+        const roomListElement = document.getElementById('roomList');
+        const emptyRoomsMessage = document.getElementById('emptyRoomsMessage');
+        
+        // Initialize the app
+        function init() {
+            // Set canvas size
+            resizeCanvas();
+            
+            // Populate material options
+            populateMaterials();
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Draw initial state
+            drawHousePlan();
+            
+            // Update statistics
+            updateStats();
+        }
+        
+        // Resize canvas to fit container
+        function resizeCanvas() {
+            const container = canvas.parentElement;
+            canvas.width = container.clientWidth;
+            canvas.height = 400;
+        }
+        
+        // Populate material options
+        function populateMaterials() {
+            const floorContainer = document.getElementById('floorMaterials');
+            const wallContainer = document.getElementById('wallMaterials');
+            
+            // Clear containers
+            floorContainer.innerHTML = '';
+            wallContainer.innerHTML = '';
+            
+            // Add floor materials
+            floorMaterials.forEach(material => {
+                const materialEl = document.createElement('div');
+                materialEl.className = `material-option ${material.id === selectedFloorMaterial ? 'active' : ''}`;
+                materialEl.dataset.id = material.id;
+                materialEl.dataset.type = 'floor';
+                
+                materialEl.innerHTML = `
+                    <div class="material-sample" style="background-color: ${material.color};"></div>
+                    <div class="material-name">${material.name}</div>
+                `;
+                
+                materialEl.addEventListener('click', () => selectMaterial(material.id, 'floor'));
+                floorContainer.appendChild(materialEl);
+            });
+            
+            // Add wall materials
+            wallMaterials.forEach(material => {
+                const materialEl = document.createElement('div');
+                materialEl.className = `material-option ${material.id === selectedWallMaterial ? 'active' : ''}`;
+                materialEl.dataset.id = material.id;
+                materialEl.dataset.type = 'wall';
+                
+                materialEl.innerHTML = `
+                    <div class="material-sample" style="background-color: ${material.color};"></div>
+                    <div class="material-name">${material.name}</div>
+                `;
+                
+                materialEl.addEventListener('click', () => selectMaterial(material.id, 'wall'));
+                wallContainer.appendChild(materialEl);
+            });
+        }
+        
+        // Set up event listeners
+        function setupEventListeners() {
+            // Land size selection
+            document.querySelectorAll('.land-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    // Remove active class from all options
+                    document.querySelectorAll('.land-option').forEach(opt => opt.classList.remove('active'));
+                    
+                    // Add active class to clicked option
+                    option.classList.add('active');
+                    
+                    // Update current land
+                    currentLand = {
+                        size: parseInt(option.dataset.size),
+                        width: parseInt(option.dataset.width),
+                        height: parseInt(option.dataset.height),
+                        name: option.querySelector('.land-name').textContent,
+                        color: "#7CB342"
+                    };
+                    
+                    // Update stats and redraw
+                    updateStats();
+                    drawHousePlan();
+                });
+            });
+            
+            // Scale slider
+            scaleSlider.addEventListener('input', () => {
+                scale = parseFloat(scaleSlider.value);
+                scaleValue.textContent = `${scale.toFixed(1)}x`;
+                drawHousePlan();
+            });
+            
+            // Zoom controls
+            zoomInBtn.addEventListener('click', () => {
+                zoom = Math.min(2, zoom + 0.1);
+                zoomLevel.textContent = `${zoom.toFixed(1)}x`;
+                drawHousePlan();
+            });
+            
+            zoomOutBtn.addEventListener('click', () => {
+                zoom = Math.max(0.5, zoom - 0.1);
+                zoomLevel.textContent = `${zoom.toFixed(1)}x`;
+                drawHousePlan();
+            });
+            
+            // Room selection
+            document.querySelectorAll('.room-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    const roomType = roomTypes.find(r => r.id === option.dataset.type);
+                    if (roomType) {
+                        addRoom(roomType);
+                    }
+                });
+            });
+            
+            // Material tabs
+            document.querySelectorAll('.material-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs
+                    document.querySelectorAll('.material-tab').forEach(t => t.classList.remove('active'));
+                    
+                    // Add active class to clicked tab
+                    tab.classList.add('active');
+                    
+                    // Show/hide material containers
+                    const tabType = tab.dataset.tab;
+                    document.getElementById('floorMaterials').style.display = tabType === 'floor' ? 'grid' : 'none';
+                    document.getElementById('wallMaterials').style.display = tabType === 'wall' ? 'grid' : 'none';
+                });
+            });
+            
+            // Action buttons
+            clearAllBtn.addEventListener('click', clearAllRooms);
+            saveDesignBtn.addEventListener('click', saveDesign);
+            autoArrangeBtn.addEventListener('click', autoArrangeRooms);
+            
+            // Window resize
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                drawHousePlan();
+            });
+            
+            // Canvas click to select room
+            canvas.addEventListener('click', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / zoom;
+                const y = (e.clientY - rect.top) / zoom;
+                
+                // Check if clicked on a room
+                for (let i = rooms.length - 1; i >= 0; i--) {
+                    const room = rooms[i];
+                    const roomWidth = room.width * 10 * scale;
+                    const roomHeight = room.height * 10 * scale;
+                    
+                    if (x >= room.x && x <= room.x + roomWidth && 
+                        y >= room.y && y <= room.y + roomHeight) {
+                        // Select room (for future enhancement: show room details)
+                        console.log(`Selected room: ${room.name}`);
+                        break;
+                    }
+                }
+            });
+        }
+        
+        // Add a room to the plan
+        function addRoom(roomType) {
+            const roomWidth = roomType.width * 10 * scale;
+            const roomHeight = roomType.height * 10 * scale;
+            
+            // Calculate position (try to place in empty space)
+            let x, y;
+            let attempts = 0;
+            const maxAttempts = 50;
+            
+            do {
+                x = Math.random() * (currentLand.width * 10 * scale - roomWidth);
+                y = Math.random() * (currentLand.height * 10 * scale - roomHeight);
+                attempts++;
+            } while (isRoomOverlapping(x, y, roomWidth, roomHeight) && attempts < maxAttempts);
+            
+            // If we couldn't find a non-overlapping position, place it anyway
+            if (attempts >= maxAttempts) {
+                x = 10;
+                y = 10;
+            }
+            
+            const room = {
+                ...roomType,
+                x: x,
+                y: y,
+                floor: selectedFloorMaterial,
+                walls: selectedWallMaterial,
+                id: Date.now().toString()
+            };
+            
